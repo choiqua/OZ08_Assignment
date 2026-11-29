@@ -91,3 +91,13 @@ function not8(bits) {
   }
   return result;
 }
+
+function sub8(A, B) {
+  const flipped = not8(B);
+  const negB = add8(flipped, toBits(1))
+  return add8(A, negB)
+}
+
+console.log(toNumber(sub8(toBits(5), toBits(3))));
+console.log(toNumber(sub8(toBits(10), toBits(10))));
+console.log(toNumber(sub8(toBits(3),toBits(5))));
