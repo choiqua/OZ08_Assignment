@@ -117,3 +117,34 @@ function mul8(A, B) {
   }
   return result;
 }
+
+function gte8(A,B) {
+  for (let i = 0; i < A.length; i++) {
+    if (A[i] !== B[i]) {
+      return A[i] === 1;
+    }
+  }
+  return true
+}
+/*
+return A[i] === 1;
+여기는 아래 함수를 축약한거다.
+if (A[i] === 1) {
+  return true;
+  } else {
+    return flase;
+  }
+*/
+
+function div8(A,B) {
+  if (gte8(toBits(0), B)) {
+    return null;
+    }
+  let quotient = toBits(0);
+  let remainder = A;
+  while (gte8(remainder, B)) {
+    remainder = sub8(remainder, B);
+    quotient = add8(quotient, toBits(1));
+  }
+  return {quotient, remainder}
+}
