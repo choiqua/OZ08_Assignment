@@ -98,6 +98,22 @@ function sub8(A, B) {
   return add8(A, negB)
 }
 
-console.log(toNumber(sub8(toBits(5), toBits(3))));
-console.log(toNumber(sub8(toBits(10), toBits(10))));
-console.log(toNumber(sub8(toBits(3),toBits(5))));
+function shiftLeft(bits) {
+  const result = [0,0,0,0,0,0,0,0];
+  for (let i = 0; i < bits.length - 1; i++) {
+    result[i] = bits[i + 1];
+  }
+  return result;
+}
+
+function mul8(A, B) {
+  let result = toBits(0);
+  let shifted = A;
+  for (let i = B.length - 1; i >= 0; i--) {
+    if (B[i] === 1) {
+            result = add8(result, shifted)
+    }
+    shifted = shiftLeft(shifted);
+  }
+  return result;
+}
