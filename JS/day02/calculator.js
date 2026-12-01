@@ -148,3 +148,39 @@ function div8(A,B) {
   }
   return {quotient, remainder}
 }
+
+function parse(expr) {
+  const s = expr.replaceAll(" ","");
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "+" || ch === "-" || ch === "*" || ch ==="/") {
+      return {
+        a: Number(s.slice(0,i)),
+        op: s[i],
+        b: Number(s.slice(i+1))
+      };
+    }
+  }
+  return null;
+}
+
+function calc(expr) {
+  const p = parse(expr);
+  if (p === null) return "식을 이해하지 못했어요";
+
+  const A = toBits(p.a);
+  const B = toBits(p.b);
+
+  if (p.op === "+") return toNumber(add8(A,B));
+  if (p.op === "-") return toNumber(sub8(A,B));
+  if (p.op === "*") return toNumber(mul8(A,B));
+  if (p.op === "/") {
+    const r = div8(A,B);
+    if (r === null) return "0으로 나눌 수 없어요";
+    return `${toNumber(r.quotient)} 나머지 ${toNumber(r.remainder)}`;
+  }
+}
+
+console.log(calc("200+100"));  // ?
+console.log(calc("3-5"));      // ?
+console.log(calc("hello"));    // ?
